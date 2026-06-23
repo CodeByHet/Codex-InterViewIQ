@@ -1,16 +1,39 @@
-# React + Vite
+# InterviewIQ Client Application 🎨
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This folder contains the React frontend application built using **Vite**, **Tailwind CSS (v4)**, and **Redux Toolkit**.
 
-Currently, two official plugins are available:
+For complete project-wide setup, documentation, API architecture, and guides, please refer to the main [Root README.md](../README.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Getting Started
 
-## React Compiler
+### 📦 Installation
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### ⚙️ Environment Variables
+Create a `.env` file in this directory and populate the variables:
+```env
+VITE_FIREBASE_APIKEY=your_firebase_api_key
+VITE_RAZORPAY_KEY_ID=your_razorpay_key_id
+```
 
-## Expanding the ESLint configuration
+### 💻 Running Development Server
+```bash
+npm run dev
+```
+*Runs by default on `http://localhost:5173`*
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🏗️ Build Production
+```bash
+npm run build
+```
+
+## 🛠️ Key Technologies Used
+- **React 19 & Vite** (UI engine & compilation)
+- **Tailwind CSS v4** (Utility styling)
+- **Redux Toolkit & React-Redux** (State management)
+- **Framer Motion (`motion`)** (Transitions and visual micro-interactions)
+- **Recharts & React Circular Progressbar** (Dashboard charts & metrics)
+- **jsPDF & jsPDF-AutoTable** (PDF generator utility)
+- **Web Speech API** (Speech Recognition & Speech Synthesis)
