@@ -28,7 +28,7 @@ npm run dev
 ```
 *Runs by default on `http://localhost:8000` (or configured port)*
 
-## 🛠️ Key Technologies Used
+## 🛠️ Key Technologies Used: 
 - **Express.js (v5)** (API routing)
 - **Mongoose ODM** (MongoDB models)
 - **Multer** (Resume uploads)
