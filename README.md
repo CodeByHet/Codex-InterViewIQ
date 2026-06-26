@@ -3,6 +3,31 @@
 InterviewIQ is a state-of-the-art, AI-powered mock interview preparation platform designed to help candidates build confidence, refine their communication skills, and ace real-world job interviews. By combining AI-driven resume parsing, customized question generation, interactive voice-synchronized avatars, and instant performance feedback, InterviewIQ.AI acts as a personal, 24/7 mock interviewer.
 
 ---
+## 🌐 Live Demo
+
+🔗 **Live Website:**  
+https://your-live-demo-link.com
+
+---
+
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="./screenshots/home.png" width="45%" />
+  <img src="./screenshots/dashboard.png" width="45%" />
+</p>
+
+<p align="center">
+  <img src="./screenshots/feature1.png" width="45%" />
+  <img src="./screenshots/feature2.png" width="45%" />
+</p>
+
+<p align="center">
+  <img src="./screenshots/mobile.png" width="45%" />
+</p>
+
+---
 
 ## 🌟 Key Features
 
