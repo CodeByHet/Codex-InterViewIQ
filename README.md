@@ -5,8 +5,7 @@ InterviewIQ is a state-of-the-art, AI-powered mock interview preparation platfor
 ---
 ## 🌐 Live Demo
 
-🔗 **Live Website:**  
-https://your-live-demo-link.com
+🔗 **Live Website:**  https://interviewiq-client-tbtt.onrender.com/
 
 ---
 
@@ -14,17 +13,19 @@ https://your-live-demo-link.com
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="./screenshots/home.png" width="45%" />
-  <img src="./screenshots/dashboard.png" width="45%" />
+  <img src="./screenshots/landing page.png" width="400" height="230" />
+  <img src="./screenshots/AI Smart Interview.png" width="400" height="230" />
+
 </p>
 
 <p align="center">
-  <img src="./screenshots/feature1.png" width="45%" />
-  <img src="./screenshots/feature2.png" width="45%" />
+  <img src="./screenshots/Interview Setup.png" width="400" height="230" />
+  <img src="./screenshots/Interview analysis report.png" width="400" height="230" />
 </p>
 
 <p align="center">
-  <img src="./screenshots/mobile.png" width="45%" />
+  <img src="./screenshots/key features.png" width="400" height="230" />
+  <img src="./screenshots/multiple interview modes.png" width="400" height="230" />
 </p>
 
 ---
