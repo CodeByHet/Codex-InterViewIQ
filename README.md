@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # InterviewIQ🤖✨
 
 InterviewIQ is a state-of-the-art, AI-powered mock interview preparation platform designed to help candidates build confidence, refine their communication skills, and ace real-world job interviews. By combining AI-driven resume parsing, customized question generation, interactive voice-synchronized avatars, and instant performance feedback, InterviewIQ.AI acts as a personal, 24/7 mock interviewer.
@@ -259,3 +260,6 @@ graph TD
 **— Latika Manoj Ray**
 
 </div>
+=======
+# Codex_InterViewIQ
+>>>>>>> f31647746ec3528bb977d02b9216c9b6952e42a5
