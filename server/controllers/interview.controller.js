@@ -50,7 +50,7 @@ Return strictly JSON:
       },
       {
         role: "user",
-        content: resumeText
+        content: resumeText 
       }
     ];
 
