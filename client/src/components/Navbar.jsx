@@ -1,109 +1,144 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { motion } from "motion/react"
-import { BsRobot, BsCoin } from "react-icons/bs";
-import { HiOutlineLogout } from "react-icons/hi";
-import { FaUserAstronaut } from "react-icons/fa";
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
-import { ServerUrl } from '../App';
-import { setUserData } from '../redux/userSlice';
-import AuthModel from './AuthModel';
-function Navbar() {
-    const {userData} = useSelector((state)=>state.user)
-    const [showCreditPopup,setShowCreditPopup] = useState(false)
-    const [showUserPopup,setShowUserPopup] = useState(false)
-    const navigate = useNavigate()
-    const dispatch = useDispatch()
-    const [showAuth, setShowAuth] = useState(false);
+import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
+import { LuCoins, LuLogOut, LuHistory } from 'react-icons/lu'
+import { ServerUrl } from '../App'
+import { setUserData } from '../redux/userSlice'
+import { Logo } from '../landing/parts'
 
-    const handleLogout = async () => {
-        try {
-            await axios.get(ServerUrl + "/api/auth/logout" , {withCredentials:true})
-            dispatch(setUserData(null))
-            setShowCreditPopup(false)
-            setShowUserPopup(false)
-            navigate("/")
-
-        } catch (error) {
-            console.log(error)
-        }
-    }
+// Menus fade and rise a few pixels from the corner they open from
+function Menu({ open, children, className = '' }) {
   return (
-    <div className='bg-[#f3f3f3] flex justify-center px-4 pt-6'>
-        <motion.div 
-        initial={{opacity:0 , y:-40}}
-        animate={{opacity:1 , y:0}}
-        transition={{duration: 0.3}}
-        className='w-full max-w-6xl bg-white rounded-[24px] shadow-sm border border-gray-200 px-8 py-4 flex justify-between items-center relative'>
-            <div className='flex items-center gap-3 cursor-pointer'>
-                <div className='bg-black text-white p-2 rounded-lg'>
-                    <BsRobot size={18}/>
-
-                </div>
-                <h1 className='font-semibold hidden md:block text-lg'>InterviewIQ.AI</h1>
-            </div>
-
-            <div className='flex items-center gap-6  relative'>
-                <div className='relative'>
-                    <button onClick={()=>{
-                        if(!userData){
-                            setShowAuth(true)
-                            return;
-                        }
-                        setShowCreditPopup(!showCreditPopup);
-                        setShowUserPopup(false)
-                    }} className='flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full text-md hover:bg-gray-200 transition'>
-                        <BsCoin size={20}/>
-                        {userData?.credits || 0}
-                    </button>
-
-                    {showCreditPopup && (
-                        <div className='absolute right-[-50px] mt-3 w-64 bg-white shadow-xl border border-gray-200 rounded-xl p-5 z-50'>
-                            <p className='text-sm text-gray-600 mb-4'>Need more credits to continue interviews?</p>
-                            <button onClick={()=>navigate("/pricing")} className='w-full bg-black text-white py-2 rounded-lg text-sm'>Buy more credits</button>
-
-                        </div>
-                    )}
-                </div>
-
-                <div className='relative'>
-                    <button
-                    onClick={()=>{
-                         if(!userData){
-                            setShowAuth(true)
-                            return;
-                        }
-                        setShowUserPopup(!showUserPopup);
-                        setShowCreditPopup(false)
-                    }} className='w-9 h-9 bg-black text-white rounded-full flex items-center justify-center font-semibold'>
-                        {userData ? userData?.name.slice(0,1).toUpperCase() : <FaUserAstronaut size={16}/>}
-                        
-                    </button>
-
-                    {showUserPopup && (
-                        <div className='absolute right-0 mt-3 w-48 bg-white shadow-xl border border-gray-200 rounded-xl p-4 z-50'>
-                            <p className='text-md text-blue-500 font-medium mb-1'>{userData?.name}</p>
-
-                            <button onClick={()=>navigate("/history")} className='w-full text-left text-sm py-2 hover:text-black text-gray-600'>InterView History</button>
-                            <button onClick={handleLogout} 
-                            className='w-full text-left text-sm py-2 flex items-center gap-2 text-red-500'>
-                                <HiOutlineLogout size={16}/>
-                                Logout</button>
-                        </div>
-                    )}
-                </div>
-
-            </div>
-
-
-
-        </motion.div>
-
-        {showAuth && <AuthModel onClose={()=>setShowAuth(false)}/>}
-      
+    <div
+      role="menu"
+      aria-hidden={!open}
+      className={`absolute right-0 top-full z-50 mt-2 origin-top-right rounded-[12px] border border-[var(--line)] bg-[var(--raised)] p-1.5 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.4)] transition-[opacity,transform,visibility] duration-150 ease-[var(--ease)] ${open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-1 scale-[0.98] opacity-0'} ${className}`}
+    >
+      {children}
     </div>
+  )
+}
+
+const itemClass =
+  'flex h-9 w-full items-center gap-2.5 rounded-[8px] px-2.5 text-left text-[14px] text-[var(--fg-2)] transition-colors duration-150 hover:bg-[var(--raised-2)] hover:text-[var(--fg)]'
+
+function Navbar({ onRequireAuth }) {
+  const { userData } = useSelector((state) => state.user)
+  const [menu, setMenu] = useState(null) // 'credits' | 'user' | null
+  const [scrolled, setScrolled] = useState(false)
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
+  const wrapRef = useRef(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!menu) return
+    const onDown = (e) => {
+      if (!wrapRef.current?.contains(e.target)) setMenu(null)
+    }
+    const onKey = (e) => e.key === 'Escape' && setMenu(null)
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [menu])
+
+  const handleLogout = async () => {
+    try {
+      await axios.get(ServerUrl + '/api/auth/logout', { withCredentials: true })
+      dispatch(setUserData(null))
+      setMenu(null)
+      navigate('/')
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  const start = () => (userData ? navigate('/interview') : onRequireAuth())
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200 ${scrolled ? 'border-[var(--line)] bg-[var(--bg)]' : 'border-transparent bg-transparent'}`}
+    >
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center px-6 md:px-8">
+        <Logo onClick={() => window.scrollTo({ top: 0 })} />
+
+        <nav ref={wrapRef} className="ml-auto flex items-center gap-5 text-[14px]">
+          <button onClick={() => navigate('/pricing')} className="link hidden sm:block">
+            Pricing
+          </button>
+
+          {userData ? (
+            <>
+              <button onClick={() => navigate('/history')} className="link hidden sm:block">
+                History
+              </button>
+
+              <div className="relative">
+                <button
+                  onClick={() => setMenu(menu === 'credits' ? null : 'credits')}
+                  aria-expanded={menu === 'credits'}
+                  className="flex h-9 items-center gap-2 rounded-[8px] border border-[var(--line-strong)] px-3 text-[var(--fg-2)] transition-colors duration-150 hover:bg-[var(--raised-2)] hover:text-[var(--fg)]"
+                >
+                  <LuCoins size={16} strokeWidth={1.5} />
+                  <span className="figure text-[13px]">{userData?.credits ?? 0}</span>
+                  <span className="sr-only">credits</span>
+                </button>
+                <Menu open={menu === 'credits'} className="w-64 p-4">
+                  <p className="text-[14px] leading-[20px] text-[var(--fg-2)]">
+                    Each interview uses 50 credits. You have{' '}
+                    <span className="figure text-[var(--fg)]">{userData?.credits ?? 0}</span>.
+                  </p>
+                  <button onClick={() => navigate('/pricing')} className="btn btn-primary btn-sm mt-4 w-full">
+                    Buy credits
+                  </button>
+                </Menu>
+              </div>
+
+              <div className="relative">
+                <button
+                  onClick={() => setMenu(menu === 'user' ? null : 'user')}
+                  aria-expanded={menu === 'user'}
+                  aria-label="Account"
+                  className="grid size-8 place-items-center rounded-full bg-[var(--raised-2)] text-[13px] font-medium transition-colors duration-150 hover:bg-[var(--line-strong)]"
+                >
+                  {userData?.name?.slice(0, 1).toUpperCase()}
+                </button>
+                <Menu open={menu === 'user'} className="w-56">
+                  <div className="truncate px-2.5 pb-2 pt-1.5 text-[13px] text-[var(--fg-3)]">{userData?.name}</div>
+                  <button onClick={() => navigate('/history')} className={itemClass}>
+                    <LuHistory size={16} strokeWidth={1.5} />
+                    Interview history
+                  </button>
+                  <button onClick={handleLogout} className={itemClass}>
+                    <LuLogOut size={16} strokeWidth={1.5} />
+                    Log out
+                  </button>
+                </Menu>
+              </div>
+            </>
+          ) : (
+            <>
+              <button onClick={onRequireAuth} className="link">
+                Sign in
+              </button>
+              <button onClick={start} className="btn btn-primary btn-sm hidden sm:inline-flex">
+                Start an interview
+              </button>
+            </>
+          )}
+        </nav>
+      </div>
+    </header>
   )
 }
 

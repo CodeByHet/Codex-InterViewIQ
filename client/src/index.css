@@ -1,1 +1,158 @@
 @import "tailwindcss";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-sans/latin-400.css";
+@import "@fontsource/instrument-sans/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "lenis/dist/lenis.css";
+
+/*
+  Landing page tokens.
+  Two palettes from one world: the room (dark, warm graphite) and the
+  scorecard (warm paper). The landing root tweens between them on scroll,
+  see src/landing/theme.js. Values here are the room, the starting state.
+*/
+@theme {
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-ui: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-figure: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.landing {
+  --bg: rgb(20, 19, 18);
+  --raised: rgb(28, 27, 25);
+  --raised-2: rgb(37, 35, 32);
+  --line: rgba(242, 238, 230, 0.09);
+  --line-strong: rgba(242, 238, 230, 0.16);
+  --fg: rgb(242, 238, 230);
+  --fg-2: rgb(180, 172, 159);
+  --fg-3: rgb(127, 120, 109);
+  --accent: rgb(124, 199, 159);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--font-ui);
+  background-color: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+
+.landing ::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.landing :focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Component classes live in a layer so Tailwind utilities (hidden, w-full...) can override them */
+@layer components {
+  /* Display headlines: large serif only, never labels or buttons */
+  .landing .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .landing .figure {
+    font-family: var(--font-figure);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Line masks for headline reveals */
+  .landing .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .landing .line > span {
+    display: block;
+  }
+
+  /* Buttons. Hover changes surface only, press scales down a touch */
+  .landing .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 160ms var(--ease),
+      border-color 160ms var(--ease),
+      color 160ms var(--ease),
+      transform 160ms var(--ease);
+  }
+  .landing .btn:active {
+    transform: scale(0.97);
+  }
+  .landing .btn-primary {
+    background-color: var(--fg);
+    color: var(--bg);
+  }
+  .landing .btn-primary:hover {
+    background-color: var(--fg-2);
+  }
+  .landing .btn-secondary {
+    border: 1px solid var(--line-strong);
+    color: var(--fg);
+  }
+  .landing .btn-secondary:hover {
+    background-color: var(--raised-2);
+  }
+  .landing .btn-sm {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+
+  .landing .link {
+    color: var(--fg-2);
+    transition: color 160ms var(--ease);
+  }
+  .landing .link:hover {
+    color: var(--fg);
+  }
+
+  /* The arrow in a primary action nudges along its own axis on hover */
+  .landing .btn .nudge {
+    transition: transform 200ms var(--ease);
+  }
+  .landing .btn:hover .nudge {
+    transform: translateX(2px);
+  }
+
+  /* Content swaps: a short fade and a 4px rise */
+  @keyframes fade-rise {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  .landing .fade-rise {
+    animation: fade-rise 240ms var(--ease) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+  .landing .btn:active {
+    transform: none;
+  }
+}
